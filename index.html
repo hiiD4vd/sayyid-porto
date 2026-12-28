@@ -42,23 +42,36 @@
         pointer-events: none;
         transition: opacity 0.35s;
       }
-      .stage-loader i {
-        width: 180px;
-        height: 2px;
+      /* Buildings slide up and down behind the ground line. Only transform
+         moves, so they keep going while the scene is being prepared. */
+      .loader-skyline {
+        display: flex;
+        align-items: flex-end;
+        gap: 5px;
+        height: 72px;
+        padding: 0 8px;
         overflow: hidden;
-        background: rgb(0 0 0 / 0.15);
+        border-bottom: 1.5px solid #1c1c1c;
       }
-      .stage-loader i::after {
-        content: '';
+      .loader-skyline svg {
         display: block;
-        width: 40%;
-        height: 100%;
-        background: #1c1c1c;
-        animation: stage-loader 1.1s ease-in-out infinite alternate;
+        fill: none;
+        stroke: #1c1c1c;
+        stroke-width: 1.5;
+        animation: loader-skyline 1.1s ease-in-out infinite alternate both;
+        will-change: transform;
       }
-      @keyframes stage-loader {
+      @keyframes loader-skyline {
+        from {
+          transform: translateY(68%);
+        }
         to {
-          transform: translateX(150%);
+          transform: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loader-skyline svg {
+          animation: none;
         }
       }
       [data-scene-ready] .stage-loader,
@@ -73,7 +86,51 @@
   </head>
   <body>
     <div id="app"></div>
-    <div class="stage-loader" role="status">Menyiapkan maket…<i></i></div>
+    <div class="stage-loader" role="status">
+      <div class="loader-skyline" aria-hidden="true">
+        <svg
+          style="animation-delay: 0s"
+          width="16"
+          height="44"
+          viewBox="0 0 16 44"
+        >
+          <path d="M1 45V1h14v44" />
+        </svg>
+        <svg
+          style="animation-delay: -0.75s"
+          width="20"
+          height="60"
+          viewBox="0 0 20 60"
+        >
+          <path d="M1 61V11L19 1v60" />
+        </svg>
+        <svg
+          style="animation-delay: -1.5s"
+          width="18"
+          height="70"
+          viewBox="0 0 18 70"
+        >
+          <path d="M1 71V13h16v58M9 13V0" />
+        </svg>
+        <svg
+          style="animation-delay: -0.4s"
+          width="16"
+          height="50"
+          viewBox="0 0 16 50"
+        >
+          <path d="M1 51V9h5V1h9v50" />
+        </svg>
+        <svg
+          style="animation-delay: -1.15s"
+          width="20"
+          height="38"
+          viewBox="0 0 20 38"
+        >
+          <path d="M1 39V1h18v38" />
+        </svg>
+      </div>
+      Sedang memuat…
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
